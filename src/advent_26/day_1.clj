@@ -2,13 +2,13 @@
   (:require
    [clojure.string :as s]))
 
-(defn solve [ids]
+(defn solve [ids filter-fn]
   (->> ids
        (group-by identity)
        seq
        (map (fn [[n v]] [n (count v)]))
        (sort-by second >)
-       (take 3)
+       filter-fn
        (map first)
        (reduce *)))
 
@@ -16,5 +16,6 @@
   (let [ids (->> (slurp "input_day_1.txt")
                  s/split-lines
                  (map parse-long))]
-    (println "Part 1 Solution:" (solve ids))))
+    (println "Part 1 Solution:" (solve ids (partial take 3)))
+    (println "Part 2 Solution:" (solve ids (partial take-last 3)))))
 
