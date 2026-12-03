@@ -20,7 +20,7 @@
    (->> program
         seq
         rearrage-fn
-        (#(list (conj % \r) %))
+        (#(list (conj % start-point) %))
         (apply map distance-between)
         (reduce +)))
   ([program] (compute-distance program identity)))
@@ -30,5 +30,5 @@
 
 (defn -main []
   (let [program (s/trim-newline (slurp "input_day_2.txt"))]
-    (println "Day 1" (compute-distance program))
-    (println "Day 2" (compute-distance program maximize-distance))))
+    (println "Part 1" (compute-distance program))
+    (println "Part 2" (compute-distance program maximize-distance))))
