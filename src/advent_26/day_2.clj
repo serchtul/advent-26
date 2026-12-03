@@ -17,25 +17,16 @@
 
 (defn compute-distance
   ([program rearrage-fn]
-   (let [instructions (-> program
-                          seq
-                          (conj \r); add start waypoint
-                          )]
-     (->> instructions
-          rearrage-fn
-          (#(list % (rest %)))
-          (apply map distance-between)
-          (reduce +))))
+   (->> program
+        seq
+        rearrage-fn
+        (#(list (conj % \r) %))
+        (apply map distance-between)
+        (reduce +)))
   ([program] (compute-distance program identity)))
 
 (defn maximize-distance [instructions]
-  (reduce (fn [v i]
-            (let [sorted-idx (inc i)
-                  distance   (distance-matrix (nth v i))
-                  ordered    (sort-by distance > (drop sorted-idx v))]
-              (concat (take sorted-idx v) ordered)))
-          instructions
-          (range (count instructions))))
+  (sort-by (distance-matrix start-point) > instructions))
 
 (defn -main []
   (let [program (s/trim-newline (slurp "input_day_2.txt"))]
